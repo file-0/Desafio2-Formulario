@@ -10,7 +10,7 @@
 
     --color-border: #D6D3D1;
     --color-error: #DC2626;
-    --color-boder-focus: #4169e1;
+    --color-border-focus: #4169e1;
 
     --color-background: #FFFFFF;
     --color-background-img: #2135A6;
@@ -25,7 +25,7 @@
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh;
     font-family: var(--font-family);
     color: var(--color-text-primary);
     background: var(--color-background);
@@ -48,6 +48,7 @@ p {
 
 .conteudo-geral {
     display: flex;
+    min-height: 100vh;
 }
 
 .esquerdo {
@@ -59,7 +60,7 @@ p {
 
 .direito {
     width: 50%;
-    height: 100%;
+    min-height: 100vh;
     background-color: var(--color-background-img);
     color: black;    
     display: flex;
@@ -95,7 +96,8 @@ label {
 }
 
 input:focus, select:focus {
-    border: 1px solid var(--color-boder-focus);
+    border: 1px solid var(--color-border-focus);
+    box-shadow: 0px 0px 3px var(--color-text-primary);
 }
 
 span {
@@ -103,7 +105,7 @@ span {
 }
 
 .titulo-principal {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
 .botoes {
@@ -115,17 +117,7 @@ span {
 
 .termos {
     display: flex;
-}
- 
-.termos input {
-    height: 16px;
-    width: 16px;
-    margin: 4px;
-    padding: 0;
-}
-
-.termos {
-    display: flex;
+    margin-top: 30px;
 }
  
 .termos input {
@@ -153,7 +145,6 @@ span {
 }
 
 #cancelar:hover {
-    background-color: var(--color-secondary);
     transform: translateY(-2px);
 }
 
@@ -204,3 +195,67 @@ select {
     background-size: 16px;
 }
 
+.campo {
+    margin-bottom: 18px;
+}
+
+.input-error {
+    border: 1px solid var(--color-error) !important;
+}
+
+.input-error:focus {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.error-message {
+    display: block;
+    color: var(--color-error);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+@media (max-width: 668px) {
+    .conteudo-geral {
+        flex-direction: column;
+    }
+
+    .esquerdo {
+        width: 100%;
+        padding: 8%;
+    }
+
+    .direito {
+        order: -1;
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        min-height: auto;
+        height: 220px;
+        padding: 20px;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .direito img {
+        width: auto;
+        max-width: 45%;
+        max-height: 180px;
+        object-fit: contain;
+    }
+
+    .botoes {
+        flex-wrap: wrap;
+    }
+
+    #cancelar,
+    #enviar {
+        flex: 1;
+        min-width: 110px;
+    }
+}
