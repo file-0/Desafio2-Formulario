@@ -2,7 +2,6 @@
 
 /* Paleta do Desafio */
 :root {
-     /* Cores */
     --color-primary: #E43A12;
     --color-secondary: #F3541C;
 
@@ -16,12 +15,7 @@
     --color-background: #FFFFFF;
     --color-background-img: #2135A6;
 
-    /* Tipografia */
     --font-family: 'Poppins', sans-serif;
-
-    /* Dimensões */
-    --input-height: 56px;
-    --border-radius: 10px;
 }
 
 * {
@@ -117,6 +111,17 @@ span {
     justify-content: flex-end;
     gap: 12px;
     margin-top: 30px;
+}
+
+.termos {
+    display: flex;
+}
+ 
+.termos input {
+    height: 16px;
+    width: 16px;
+    margin: 4px;
+    padding: 0;
 }
 
 .termos {
