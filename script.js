@@ -37,9 +37,15 @@ function validarEmail(valor) {
 
 // Validação do CPF
 function validarCPF(valor) {
+    const formatoValido = /^\d{11}$|^\d{3}\.\d{3}\.\d{3}-\d{2}$/;
+
+    if (!formatoValido.test(valor)) {
+        return false;
+    }
+
     const cpf = valor.replace(/\D/g, '');
 
-    if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) {
+     if (/^(\d)\1{10}$/.test(cpf)) {
         return false;
     }
 
